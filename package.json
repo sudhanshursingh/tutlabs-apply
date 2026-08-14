@@ -1,0 +1,10 @@
+{
+  "name": "jobpilot-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "npm run build --prefix apps/web",
+    "dev": "npm run dev --prefix apps/web",
+    "start": "npm run start --prefix apps/web"
+  }
+}
