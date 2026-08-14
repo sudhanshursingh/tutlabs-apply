@@ -23,5 +23,9 @@ apps/web/out/
 .coverage
 htmlcov/
 
+# Generated Data & Resumes
+data/generated_resumes/
+
 # Antigravity & IDE
 .DS_Store
+

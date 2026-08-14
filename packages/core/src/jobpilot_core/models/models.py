@@ -193,3 +193,16 @@ class ResumeVersionModel(Base):
     integrity_violations = Column(Text, nullable=True) # JSON list
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
 
+
+class PlatformCredentialModel(Base):
+    __tablename__ = "platform_credentials"
+
+    id = Column(String, primary_key=True)
+    user_id = Column(String, nullable=False)
+    platform_name = Column(String, nullable=False) # naukri, linkedin, direct_ats, etc.
+    credentials_json = Column(Text, nullable=False) # Encrypted / structured JSON
+    is_active = Column(Boolean, default=True, nullable=False)
+    last_connected_at = Column(DateTime, default=datetime.datetime.utcnow)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+

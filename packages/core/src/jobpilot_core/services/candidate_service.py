@@ -144,6 +144,58 @@ class CandidateService:
         return created_facts
 
     @staticmethod
+    async def parse_and_import_resume_file(
+        db: AsyncSession,
+        candidate_id: str,
+        file_bytes: bytes,
+        filename: str
+    ) -> Dict[str, Any]:
+        """Parses PDF/DOCX resume file, auto-extracts candidate profile & auto-verifies facts."""
+        from jobpilot_resume import ResumeParser
+        raw_text = ResumeParser.extract_text_from_bytes(file_bytes, filename)
+
+        # 1. Basic detail extraction via regex
+        email_match = re.search(r"[\w\.-]+@[\w\.-]+\.\w+", raw_text)
+        email = email_match.group(0) if email_match else ""
+
+        phone_match = re.search(r"(\+?\d{1,3}[\s-]?)?\(?\d{3}\)?[\s-]?\d{3}[\s-]?\d{4}", raw_text)
+        phone = phone_match.group(0) if phone_match else ""
+
+        # Experience extraction heuristic (e.g. '5 years of experience')
+        exp_match = re.search(r"(\d+)\+?\s*years?\s+(of\s+)?experience", raw_text, re.IGNORECASE)
+        total_exp_months = int(exp_match.group(1)) * 12 if exp_match else 36  # Default fallback 3 years
+
+        lines = [line.strip() for line in raw_text.split("\n") if line.strip()]
+        full_name = lines[0] if lines else "Candidate Profile"
+
+        # Update/Create candidate profile
+        profile = await CandidateService.create_or_update_profile(db, {
+            "id": candidate_id,
+            "full_name": full_name,
+            "email": email or f"{candidate_id}@example.com",
+            "phone": phone or "+1-555-0199",
+            "current_location": "Remote / Hybrid",
+            "preferred_locations": ["Remote", "Bangalore", "Mumbai"],
+            "total_experience_months": total_exp_months,
+            "target_roles": ["Senior Backend Engineer", "Software Engineer"],
+            "target_min_salary": 1200000,
+            "target_max_salary": 2500000,
+            "work_authorization": "Eligible"
+        })
+
+        # Extract verified facts from resume
+        facts = await CandidateService.extract_facts_from_text(
+            db, candidate_id=candidate_id, raw_text=raw_text, source=f"uploaded_{filename}", auto_verify=True
+        )
+
+        return {
+            "profile": profile,
+            "facts": facts,
+            "raw_text_length": len(raw_text)
+        }
+
+
+    @staticmethod
     async def mark_fact_verified(
         db: AsyncSession,
         fact_id: str,

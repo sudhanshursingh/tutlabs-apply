@@ -10,9 +10,18 @@ class BaseSourceAdapter(ABC):
         self.policy = SourcePolicyEngine.get_policy(source_name)
 
     @abstractmethod
+    def discover(self, query: Dict[str, Any] = None) -> list:
+        """
+        Scans/discovers active job openings from the source.
+        Returns list of raw job dict payloads.
+        """
+        pass
+
+    @abstractmethod
     def apply(self, application_data: Dict[str, Any]) -> Dict[str, Any]:
         """
         Executes application strategy aligned with platform policy.
         Returns: Adapter execution summary result dictionary.
         """
         pass
+

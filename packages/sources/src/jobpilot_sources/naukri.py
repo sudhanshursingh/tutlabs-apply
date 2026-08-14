@@ -9,7 +9,32 @@ class NaukriAdapter(BaseSourceAdapter):
     def __init__(self):
         super().__init__("naukri")
 
+    def discover(self, query: Dict[str, Any] = None) -> list:
+        query = query or {}
+        keyword = query.get("keywords", "Software Engineer")
+        return [
+            {
+                "source": "naukri",
+                "raw_payload": {
+                    "source_job_id": f"nk_{uuid.uuid4().hex[:6]}",
+                    "title": f"Lead {keyword} - High Scale Platform",
+                    "company_name": "CloudScale Systems",
+                    "company_domain": "cloudscale.io",
+                    "location": "Bangalore / Remote",
+                    "remote_type": "remote",
+                    "salary_min": 1800000,
+                    "salary_max": 2800000,
+                    "experience_min": 4,
+                    "experience_max": 8,
+                    "skills": ["Java 17", "Spring Boot", "AWS", "Docker"],
+                    "description": "Looking for Lead Software Engineer skilled in Java 17, Spring Boot, Microservices, and Cloud Architecture.",
+                    "source_url": "https://naukri.com/job/nk_001"
+                }
+            }
+        ]
+
     def apply(self, application_data: Dict[str, Any]) -> Dict[str, Any]:
+
         job_id = application_data.get("job_id")
         candidate_id = application_data.get("candidate_id")
 

@@ -1,7 +1,8 @@
 from typing import List, Optional
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile, File, Form
 from sqlalchemy.ext.asyncio import AsyncSession
 from pydantic import BaseModel
+
 
 from jobpilot_core.db.database import get_db
 from jobpilot_core.services.candidate_service import CandidateService
@@ -104,3 +105,39 @@ async def verify_fact(
     if not fact:
         raise HTTPException(status_code=404, detail="Candidate fact not found")
     return fact
+
+@router.post("/resume/upload")
+async def upload_resume_file(
+    file: UploadFile = File(...),
+    candidate_id: str = Form("cand_default"),
+    db: AsyncSession = Depends(get_db)
+):
+    """Uploads candidate resume file (PDF, DOCX, TXT), parses candidate facts & profile."""
+    content = await file.read()
+    if not content:
+        raise HTTPException(status_code=400, detail="Uploaded file is empty")
+
+    result = await CandidateService.parse_and_import_resume_file(
+        db, candidate_id=candidate_id, file_bytes=content, filename=file.filename or "resume.pdf"
+    )
+
+    import json
+    prof = result["profile"]
+    return {
+        "status": "SUCCESS",
+        "candidate_id": prof.id,
+        "full_name": prof.full_name,
+        "email": prof.email,
+        "total_experience_months": prof.total_experience_months,
+        "facts_count": len(result["facts"]),
+        "facts": [
+            {
+                "id": f.id,
+                "category": f.category,
+                "value": f.value,
+                "verified": f.verified,
+                "source": f.source
+            } for f in result["facts"]
+        ]
+    }
+

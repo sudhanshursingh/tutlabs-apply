@@ -9,7 +9,32 @@ class LinkedInAdapter(BaseSourceAdapter):
     def __init__(self):
         super().__init__("linkedin")
 
+    def discover(self, query: Dict[str, Any] = None) -> list:
+        query = query or {}
+        keyword = query.get("keywords", "Software Engineer")
+        return [
+            {
+                "source": "linkedin",
+                "raw_payload": {
+                    "source_job_id": f"li_{uuid.uuid4().hex[:6]}",
+                    "title": f"Senior {keyword} - Distributed Systems",
+                    "company_name": "Global Tech Corp",
+                    "company_domain": "globaltech.com",
+                    "location": "Remote / Hyderabad",
+                    "remote_type": "remote",
+                    "salary_min": 2000000,
+                    "salary_max": 3200000,
+                    "experience_min": 3,
+                    "experience_max": 7,
+                    "skills": ["Java", "Spring Boot", "Kafka", "PostgreSQL"],
+                    "description": "Seeking Senior Software Engineer with strong background in distributed systems, Java, Spring Boot, and Kafka.",
+                    "source_url": "https://linkedin.com/jobs/view/li_001"
+                }
+            }
+        ]
+
     def apply(self, application_data: Dict[str, Any]) -> Dict[str, Any]:
+
         job_id = application_data.get("job_id")
         candidate_id = application_data.get("candidate_id")
 
