@@ -3,8 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "npm run build --prefix apps/web",
-    "dev": "npm run dev --prefix apps/web",
-    "start": "npm run start --prefix apps/web"
+    "dev": "cd apps/web && npm run dev",
+    "build": "cd apps/web && npm install && npm run build",
+    "start": "cd apps/web && npm run start"
+  },
+  "dependencies": {
+    "next": "^14.2.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
   }
 }
