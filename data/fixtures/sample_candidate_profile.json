@@ -1,0 +1,45 @@
+{
+  "id": "cand_001",
+  "user_id": "usr_001",
+  "full_name": "Antigravity Candidate",
+  "email": "candidate@example.com",
+  "phone": "+919876543210",
+  "current_location": "Mumbai",
+  "preferred_locations": ["Mumbai", "Pune", "Bangalore", "Remote"],
+  "total_experience_months": 24,
+  "target_roles": ["Java Developer", "Backend Developer", "Software Engineer", "SDET"],
+  "target_min_salary": 1200000,
+  "target_max_salary": 1800000,
+  "preferred_company_types": ["Product", "Fintech", "SaaS"],
+  "work_authorization": "India Resident",
+  "verified_facts": [
+    {
+      "id": "fact_001",
+      "category": "skill",
+      "value": "Java 17",
+      "source": "candidate_resume",
+      "verified": true
+    },
+    {
+      "id": "fact_002",
+      "category": "skill",
+      "value": "Spring Boot",
+      "source": "candidate_resume",
+      "verified": true
+    },
+    {
+      "id": "fact_003",
+      "category": "skill",
+      "value": "SQL / PostgreSQL",
+      "source": "candidate_resume",
+      "verified": true
+    },
+    {
+      "id": "fact_004",
+      "category": "achievement",
+      "value": "Handled 20+ production releases for banking payment gateway",
+      "source": "candidate_resume",
+      "verified": true
+    }
+  ]
+}

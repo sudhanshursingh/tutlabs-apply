@@ -1,0 +1,40 @@
+[
+  {
+    "id": "job_001",
+    "source": "direct_ats",
+    "source_job_id": "ats_1001",
+    "source_url": "https://careers.example.com/jobs/ats_1001",
+    "title": "Senior Java Backend Engineer",
+    "company_name": "Fintech Solutions",
+    "company_domain": "fintechsolutions.example.com",
+    "location": "Mumbai",
+    "remote_type": "hybrid",
+    "experience_min": 2,
+    "experience_max": 4,
+    "salary_min": 1400000,
+    "salary_max": 1800000,
+    "description": "We are seeking a Backend Engineer skilled in Java 17, Spring Boot, and REST API development for microservices handling payments.",
+    "required_skills": ["Java", "Spring Boot", "SQL", "REST APIs"],
+    "employment_type": "full_time",
+    "status": "DISCOVERED"
+  },
+  {
+    "id": "job_002",
+    "source": "direct_ats",
+    "source_job_id": "ats_1002",
+    "source_url": "https://careers.example.com/jobs/ats_1002",
+    "title": "Software Development Engineer in Test (SDET)",
+    "company_name": "CloudScale AI",
+    "company_domain": "cloudscale.example.com",
+    "location": "Pune",
+    "remote_type": "remote",
+    "experience_min": 1,
+    "experience_max": 3,
+    "salary_min": 1300000,
+    "salary_max": 1600000,
+    "description": "Join our QA automation engineering team building automated testing pipelines in Python and Java with Playwright and pytest.",
+    "required_skills": ["Java", "Python", "Automation", "Playwright", "pytest"],
+    "employment_type": "full_time",
+    "status": "DISCOVERED"
+  }
+]

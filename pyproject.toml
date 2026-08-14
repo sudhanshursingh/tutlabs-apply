@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jobpilot"
+version = "0.1.0"
+description = "AI Job Acquisition & Application Automation Engine"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn>=0.28.0",
+    "pydantic>=2.6.0",
+    "pydantic-settings>=2.2.0",
+    "sqlalchemy>=2.0.28",
+    "aiosqlite>=0.20.0",
+    "playwright>=1.42.0",
+    "pymupdf>=1.23.0",
+    "pytest>=8.1.0"
+]
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q --import-mode=importlib"
+testpaths = [
+    "tests",
+]
+pythonpath = [
+    "packages/core/src",
+    "packages/matching/src",
+    "packages/validation/src",
+    "packages/resume/src",
+    "packages/applications/src",
+    "packages/sources/src",
+    "packages/notifications/src",
+    "apps/api/src",
+    "apps/worker/src"
+]
