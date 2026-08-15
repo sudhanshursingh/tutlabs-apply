@@ -10,8 +10,10 @@ dist/
 
 # Environment & Secrets
 .env
+.env*.local
 *.db
 *.sqlite3
+
 
 # Node / Next.js
 apps/web/node_modules/

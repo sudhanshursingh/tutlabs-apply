@@ -6,8 +6,19 @@ from sqlalchemy import (
 from sqlalchemy.orm import relationship
 from jobpilot_core.db.database import Base
 
+class UserModel(Base):
+    __tablename__ = "users"
+
+    id = Column(String, primary_key=True)
+    email = Column(String, unique=True, nullable=False)
+    password_hash = Column(String, nullable=False)
+    full_name = Column(String, nullable=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
+
 class CandidateProfileModel(Base):
     __tablename__ = "candidate_profiles"
+
 
     id = Column(String, primary_key=True)
     user_id = Column(String, nullable=False)

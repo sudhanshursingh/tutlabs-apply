@@ -6,7 +6,7 @@ from sqlalchemy import text
 
 from jobpilot_core.config import settings
 from jobpilot_core.db.database import init_db, get_db
-from jobpilot_api.routes import candidate, jobs, validation, matching, resume, applications, sources, tasks, analytics, worker
+from jobpilot_api.routes import auth, candidate, jobs, validation, matching, resume, applications, sources, tasks, analytics, worker
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -22,6 +22,7 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+app.include_router(auth.router)
 app.include_router(candidate.router)
 app.include_router(jobs.router)
 app.include_router(validation.router)
@@ -32,6 +33,7 @@ app.include_router(sources.router)
 app.include_router(tasks.router)
 app.include_router(analytics.router)
 app.include_router(worker.router)
+
 
 app.add_middleware(
     CORSMiddleware,
